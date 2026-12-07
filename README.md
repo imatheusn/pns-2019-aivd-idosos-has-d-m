@@ -69,11 +69,22 @@ validacao_externa/
   coeficientes_congelados.csv       # intercepto + betas dos três blocos
   scripts/                          # 00 congelar coeficientes, 01 base 2013, 02 validar
   resultados/                       # CSVs e figuras da validação, 300 dpi
+app/
+  app.py                            # calculadora de triagem (Streamlit), com o modelo congelado
+  requirements.txt
 README.md
 README_EN.md
 .gitignore
 requirements.txt
 ```
+
+## Web app
+
+A pasta `app/` tem uma calculadora de triagem com o modelo congelado
+(Streamlit). Para rodar localmente: `pip install -r app/requirements.txt`
+e `streamlit run app/app.py`. Ela também roda no Streamlit Community
+Cloud apontando para `app/app.py` neste repositório. Nada do que é
+digitado nela é salvo.
 
 ## Como rodar
 

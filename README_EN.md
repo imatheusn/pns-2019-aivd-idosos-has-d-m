@@ -69,11 +69,22 @@ validacao_externa/
   coeficientes_congelados.csv       # intercept + betas for the three blocks
   scripts/                          # 00 freeze coefficients, 01 2013 base, 02 validate
   resultados/                       # validation CSVs and figures, 300 dpi
+app/
+  app.py                            # screening calculator (Streamlit), using the frozen model
+  requirements.txt
 README.md
 README_EN.md
 .gitignore
 requirements.txt
 ```
+
+## Web app
+
+The `app/` folder has a screening calculator using the frozen model
+(Streamlit). To run it locally: `pip install -r app/requirements.txt`
+and `streamlit run app/app.py`. It also runs on Streamlit Community
+Cloud pointing at `app/app.py` in this repository. Nothing typed into
+it is saved.
 
 ## How to run
 
