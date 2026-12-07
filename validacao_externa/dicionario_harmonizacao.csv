@@ -1,0 +1,10 @@
+variavel,origem_2013,regra,o_que_mudou
+V0025,V0025 (Seleção do morador),1 = selecionado (2019 usava V0025A),Nome da variável
+has_clinica,Q002,1 = crônico; 2 (só na gravidez) = sem diagnóstico crônico; 3 = sem; ausente = indeterminado,Gestação embutida em Q002 (2019: Q00201 + Q00202)
+dm_clinica,Q030,1 = crônico; 2 (só na gravidez) = sem diagnóstico crônico; 3 = sem; ausente = indeterminado,Gestação embutida em Q030 (2019: Q03001 + Q03002)
+faixa_renda,VDF003 (R$ contínuo),VDF003 / 678 (SM 2013) com cortes ≤¼; >¼–½; >½–1 (ref.); >1–2; >2–3; >3–5; >5 SM,VDF004 não existe em 2013; faixas reconstruídas
+incapacidade_aivd,K022/K025/K028/K031/K034,"Idêntica à Revisão 3: qualquer item 1–3 = 1; K022/K025/K031/K034 = 4 e K028 em {4,5} = 0",Nenhuma
+exercicio_lazer_3m,P034,1 = Sim; 2 = Não,Nenhuma (texto 2013: 'não considere fisioterapia')
+escolaridade,VDD004A,"pd.cut bins [0,2,4,7], mesmas 3 faixas",Nenhuma
+raca_cor,C009,1 Branca; 2 Preta; 3 Amarela; 4 Parda; 5 Indígena; 9 Ignorado = ausente,Nenhuma
+peso/upa/estrato,V00291 / UPA_PNS / V0024,Idênticos a 2019,Nenhuma

@@ -6,6 +6,10 @@
 # Pasta de dados locais (microdados do IBGE, dicionário e base validada)
 dados_pns/
 **/dados_pns/
+validacao_externa/dados_pns2013/
+*PNS*2013*.zip
+*PNS*2013*.txt
+dicionario_PNS_microdados_2013.xls
 df_clean_pns2019.csv
 **/df_clean*.csv
 **/df_clean*.parquet

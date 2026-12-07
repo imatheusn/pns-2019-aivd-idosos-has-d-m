@@ -33,6 +33,23 @@ Group prevalences (Schooling, Race/color, Leisure-time exercise) use the post-st
 
 The odds ratios are adjusted odds ratios in training, with weights. They are not prevalence ratios. Because the outcome is common, an OR does not translate into "% less probability". The `odds_ratios_treino.csv` table carries no inferential intervals from the sampling design, so the forest plot has no interval bars. Leisure-time exercise (yes vs. no) had an adjusted OR of 0.453 in the full block. That describes an association in training. It does not show a protective effect.
 
+## External validation (PNS 2013)
+
+I applied the frozen model (full block, fitted only on the PNS 2019 training set) to PNS 2013, without refitting anything — a temporal validation, six years earlier. Analytic base of **5,940 people** (aged 60 or older, HTN and/or DM), with the same Revision 3 rules and only three harmonizations: `V0025` instead of `V0025A`, gestational status built into `Q002`/`Q030`, and income bands rebuilt from `VDF003` using the 2013 minimum wage (R$ 678). Details in `validacao_externa/relatorio_validacao_pns2013.md`.
+
+- **Discrimination:** AUC **0.758** (exploratory interval 0.738–0.779), vs. 0.762 on the PNS 2019 test set. Discrimination held.
+- **Calibration:** the model overestimates risk in 2013 — mean predicted 37.7% vs. observed prevalence 31.6% (+6.1 p.p.), calibration intercept −0.341, slope 0.952. Correcting only the intercept fixes the mean (Brier 0.180 to 0.175).
+- **Frozen threshold 0.318:** sensitivity 77.6% and specificity 57.7% (on the PNS 2019 test set: 73.3% and 61.8%).
+- **Audit:** the age contrast repeats — sensitivity 41.9% (60–69 years) and 99.1% (80 years or older). Amarela (n = 57) and Indigenous (n = 28) remain without reported estimates.
+
+In one sentence: the model **discriminates but does not calibrate** on 2013.
+
+![Weighted ROC curve — external validation PNS 2013](validacao_externa/resultados/roc_validacao.png)
+
+![Calibration — external validation PNS 2013](validacao_externa/resultados/calibracao_validacao.png)
+
+![Subgroup audit — external validation PNS 2013](validacao_externa/resultados/erros_por_subgrupo_validacao.png)
+
 ## Repository structure
 
 ```text
@@ -46,7 +63,14 @@ notebooks/
 resultados/
   *.csv                             # aggregated results only
   *.png                             # figures, 300 dpi
+validacao_externa/
+  05_validacao_pns2013.ipynb        # Step 4 — external validation on PNS 2013
+  relatorio_validacao_pns2013.md    # validation report (PT + English summary)
+  coeficientes_congelados.csv       # intercept + betas for the three blocks
+  scripts/                          # 00 freeze coefficients, 01 2013 base, 02 validate
+  resultados/                       # validation CSVs and figures, 300 dpi
 README.md
+README_EN.md
 .gitignore
 requirements.txt
 ```
@@ -68,6 +92,6 @@ This repository **contains no microdata, partition identifiers, or individual-le
 
 ## Methodological limitations and scope
 
-Cross-sectional and internal study. AUC measures discrimination and does not prove clinical utility, future performance, or causality. Weighted metrics are not full inference from the sampling design. The PSU-bootstrap intervals are exploratory. If the question is to predict future decline, it needs another design and temporal or external validation. I do not present the subgroup analysis as proof of causal discrimination or of equity, nor do I propose group-specific thresholds on the basis of this test.
+Cross-sectional and internal study. AUC measures discrimination and does not prove clinical utility, future performance, or causality. Weighted metrics are not full inference from the sampling design. The PSU-bootstrap intervals are exploratory. Temporal validation on PNS 2013 showed that the model discriminates outside its development base but overestimates risk there — if the question is to predict future decline, it needs another design and validation on another instrument. I do not present the subgroup analysis as proof of causal discrimination or of equity, nor do I propose group-specific thresholds on the basis of this test.
 
 Sources: [IBGE PNS 2019](https://www.ibge.gov.br/estatisticas/sociais/saude/9160-pesquisa-nacional-de-saude.html) and [TRIPOD+AI](https://www.bmj.com/content/385/bmj-2023-078378).

@@ -33,6 +33,23 @@ As prevalências por grupo (Escolaridade, Cor ou raça, Exercício no lazer) usa
 
 Os odds ratios são razões de chances ajustadas no treino, com pesos. Não são razões de prevalência. Como o desfecho é frequente, o OR não vira "% a menos de probabilidade". A tabela `odds_ratios_treino.csv` não traz intervalos inferenciais do desenho amostral, por isso o forest plot não tem barras de intervalo. Exercício no lazer (sim vs. não) teve OR ajustado de 0,453 no bloco completo. Isso descreve uma associação no treino. Não mostra efeito protetor.
 
+## Validação externa (PNS 2013)
+
+Apliquei o modelo congelado (bloco completo, ajustado só no treino da PNS 2019) na PNS 2013, sem retreinar nada — validação temporal, seis anos antes. Base analítica de **5.940 pessoas** (60 anos ou mais, HAS e/ou DM), com as mesmas regras da Revisão 3 e só três harmonizações: `V0025` em vez de `V0025A`, gestação embutida em `Q002`/`Q030`, e faixas de renda reconstruídas de `VDF003` com o salário mínimo de 2013 (R$ 678). Detalhes em `validacao_externa/relatorio_validacao_pns2013.md`.
+
+- **Discriminação:** AUC **0,758** (faixa exploratória 0,738–0,779), contra 0,762 no teste da PNS 2019. A AUC se manteve.
+- **Calibração:** o modelo superestima o risco em 2013 — média prevista 37,7% contra prevalência observada 31,6% (+6,1 p.p.), intercepto de calibração −0,341, inclinação 0,952. Corrigir só o intercepto resolve a média (Brier 0,180 para 0,175).
+- **Limiar congelado 0,318:** sensibilidade 77,6% e especificidade 57,7% (no teste da PNS 2019: 73,3% e 61,8%).
+- **Auditoria:** o contraste por idade se repete — sensibilidade 41,9% (60–69 anos) e 99,1% (80 anos ou mais). Amarela (n = 57) e Indígena (n = 28) seguem sem estimativas divulgadas.
+
+Em uma frase: o modelo **discrimina, mas não calibra** em 2013.
+
+![Curva ROC ponderada — validação externa PNS 2013](validacao_externa/resultados/roc_validacao.png)
+
+![Calibração — validação externa PNS 2013](validacao_externa/resultados/calibracao_validacao.png)
+
+![Auditoria por subgrupos — validação externa PNS 2013](validacao_externa/resultados/erros_por_subgrupo_validacao.png)
+
 ## Estrutura do repositório
 
 ```text
@@ -46,7 +63,14 @@ notebooks/
 resultados/
   *.csv                             # só resultados agregados
   *.png                             # figuras, 300 dpi
+validacao_externa/
+  05_validacao_pns2013.ipynb        # Etapa 4 — validação externa na PNS 2013
+  relatorio_validacao_pns2013.md    # relatório da validação (PT + resumo em EN)
+  coeficientes_congelados.csv       # intercepto + betas dos três blocos
+  scripts/                          # 00 congelar coeficientes, 01 base 2013, 02 validar
+  resultados/                       # CSVs e figuras da validação, 300 dpi
 README.md
+README_EN.md
 .gitignore
 requirements.txt
 ```
@@ -68,6 +92,6 @@ Este repositório **não contém microdados, identificadores de partição, nem 
 
 ## Limitações Metodológicas e Escopo
 
-Estudo transversal e interno. A AUC mede discriminação e não prova utilidade clínica, desempenho futuro ou causalidade. Métricas ponderadas não são inferência completa do plano amostral. As faixas por bootstrap de UPA são exploratórias. Se a pergunta for prever declínio futuro, precisa de outro desenho e validação temporal ou externa. Não apresento a análise de subgrupos como prova de discriminação causal ou de equidade, nem proponho limiares por grupo com base neste teste.
+Estudo transversal e interno. A AUC mede discriminação e não prova utilidade clínica, desempenho futuro ou causalidade. Métricas ponderadas não são inferência completa do plano amostral. As faixas por bootstrap de UPA são exploratórias. A validação temporal na PNS 2013 mostrou que o modelo discrimina fora da base de desenvolvimento, mas superestima o risco lá — se a pergunta for prever declínio futuro, precisa de outro desenho e de validação em outro instrumento. Não apresento a análise de subgrupos como prova de discriminação causal ou de equidade, nem proponho limiares por grupo com base neste teste.
 
 Fontes: [IBGE PNS 2019](https://www.ibge.gov.br/estatisticas/sociais/saude/9160-pesquisa-nacional-de-saude.html) e [TRIPOD+AI](https://www.bmj.com/content/385/bmj-2023-078378).
