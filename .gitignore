@@ -1,0 +1,29 @@
+# Microdados e arquivos individuais — nunca subir para o repositório público.
+# Este repositório contém apenas resultados agregados (CSVs e figuras),
+# notebooks e documentação. Nenhum microdado da PNS, base individual
+# ou predição por participante deve ser versionado aqui.
+
+# Pasta de dados locais (microdados do IBGE, dicionário e base validada)
+dados_pns/
+**/dados_pns/
+df_clean_pns2019.csv
+**/df_clean*.csv
+**/df_clean*.parquet
+dicionario_PNS_microdados_2019.xls
+*PNS*2019*.zip
+*PNS*2019*.txt
+
+# Partição local (identifica UPAs de treino/teste por participante)
+particao_upas_local.csv
+**/particao_upas_local.csv
+
+# Predições individuais e arquivos de trabalho locais
+**/*predic*.csv
+**/*_individual*.csv
+*.pkl
+*.pickle
+
+# Artefatos de execução
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store

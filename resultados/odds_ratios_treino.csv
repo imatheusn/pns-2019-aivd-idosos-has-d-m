@@ -1,0 +1,38 @@
+bloco,termo,contraste,referencia,beta,OR
+Clínico,Idade,A cada 5 anos,Incremento de 5 anos,0.5366662867758903,1.7102957123728626
+Clínico,sexo,Masculino,Feminino,-0.6561268247391572,0.5188570720731563
+Clínico,perfil_dcnt,DM isolado,HAS isolada,0.12339917530653659,1.131335932192953
+Clínico,perfil_dcnt,HAS e DM,HAS isolada,0.4200529995452719,1.522042221026599
++ Social,Idade,A cada 5 anos,Incremento de 5 anos,0.5236539799591217,1.6881849875653152
++ Social,sexo,Masculino,Feminino,-0.6138618316831281,0.5412565859604938
++ Social,perfil_dcnt,DM isolado,HAS isolada,0.1488964956037961,1.1605528606691704
++ Social,perfil_dcnt,HAS e DM,HAS isolada,0.39651983554153714,1.4866419260300074
++ Social,escolaridade,Fund. comp. a Médio inc.,Sem instrução / Fund. inc.,-0.4641047826068674,0.6286976744343592
++ Social,escolaridade,Médio comp. ou Superior,Sem instrução / Fund. inc.,-0.6541004913456046,0.5199095154252203
++ Social,faixa_renda,Até ¼ SM,>½ a 1 SM,0.3970247364647031,1.4873927224338261
++ Social,faixa_renda,>¼ a ½ SM,>½ a 1 SM,0.298580193944906,1.3479436297797263
++ Social,faixa_renda,>1 a 2 SM,>½ a 1 SM,-0.29210180780917583,0.7466925129746814
++ Social,faixa_renda,>2 a 3 SM,>½ a 1 SM,-0.6113083090851169,0.5426404630127677
++ Social,faixa_renda,>3 a 5 SM,>½ a 1 SM,-0.8646518995186817,0.4211981463886497
++ Social,faixa_renda,>5 SM,>½ a 1 SM,-0.9772590964641463,0.3763412014302953
++ Social,raca_cor,Preta,Branca,0.03925757731927019,1.0400383394392998
++ Social,raca_cor,Parda,Branca,-0.12806871489222912,0.8797929221916887
++ Social,raca_cor,Amarela,Branca,-0.2214591573922074,0.8013486506482153
++ Social,raca_cor,Indígena,Branca,-0.10366289789965974,0.9015291535742415
++ Exercício,Idade,A cada 5 anos,Incremento de 5 anos,0.5071619298794554,1.6605716820855523
++ Exercício,sexo,Masculino,Feminino,-0.6032595712658162,0.5470256577977424
++ Exercício,perfil_dcnt,DM isolado,HAS isolada,0.09849017842558618,1.103503566198776
++ Exercício,perfil_dcnt,HAS e DM,HAS isolada,0.36958050665790204,1.4471274269958445
++ Exercício,escolaridade,Fund. comp. a Médio inc.,Sem instrução / Fund. inc.,-0.4214165367847808,0.6561167477216536
++ Exercício,escolaridade,Médio comp. ou Superior,Sem instrução / Fund. inc.,-0.59871116328887,0.5495194206895297
++ Exercício,faixa_renda,Até ¼ SM,>½ a 1 SM,0.2877869632391725,1.3334731950514969
++ Exercício,faixa_renda,>¼ a ½ SM,>½ a 1 SM,0.260299306917405,1.2973183249103992
++ Exercício,faixa_renda,>1 a 2 SM,>½ a 1 SM,-0.2556677300435572,0.7743992356491562
++ Exercício,faixa_renda,>2 a 3 SM,>½ a 1 SM,-0.5984325802200878,0.5496725288217773
++ Exercício,faixa_renda,>3 a 5 SM,>½ a 1 SM,-0.7635480501953678,0.466010063220739
++ Exercício,faixa_renda,>5 SM,>½ a 1 SM,-0.841437697112362,0.4310903004094236
++ Exercício,raca_cor,Preta,Branca,0.01897213561159425,1.0191532501397498
++ Exercício,raca_cor,Parda,Branca,-0.12001657675830645,0.8869057345732982
++ Exercício,raca_cor,Amarela,Branca,-0.19961146297762522,0.8190489220931277
++ Exercício,raca_cor,Indígena,Branca,-0.10983887485187309,0.895978488333415
++ Exercício,exercicio_lazer_3m,Sim,Não,-0.7925666986185946,0.452681406146587
