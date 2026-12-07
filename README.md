@@ -25,6 +25,10 @@ Este é um estudo transversal, preditivo e exploratório. O desfecho inclui difi
 
 ![Forest plot — odds ratios do bloco completo](resultados/forest_plot_odds_ratios.png)
 
+![Prevalências ponderadas por grupo — EDA](resultados/grafico_prevalencias_aivd_pos_estratificacao.png)
+
+As prevalências por grupo (Escolaridade, Cor ou raça, Exercício no lazer) usam as tabelas pós-estratificadas do notebook 01: prevalência maior sem instrução / fundamental incompleto (44,9%) e em quem não faz exercício no lazer (43,7%), menor com médio completo ou superior (18,2%) e em quem faz exercício (20,1%). Os intervalos são de 95% com pós-estratificação; grupos com n pequeno e CV alto (Amarela, Indígena) têm intervalos largos e exigem cautela.
+
 Os odds ratios são razões de chances ajustadas no treino, com pesos. Não são razões de prevalência; como o desfecho é frequente, o OR não deve ser convertido em “% a menos de probabilidade”. A tabela `odds_ratios_treino.csv` não traz intervalos inferenciais do desenho amostral, por isso o forest plot não exibe barras de intervalo. Exercício no lazer (sim vs. não) teve OR ajustado de 0,453 no bloco completo. Isso descreve uma associação no treino; não demonstra efeito protetor.
 
 ## Estrutura do repositório
@@ -35,6 +39,8 @@ notebooks/
   02_regressao_logistica.ipynb      # Etapa 3.1 — regressão logística ponderada
   03_calibracao_xgboost.ipynb      # Etapa 3.2 — calibração e comparação com XGBoost
   04_auditoria_subgrupos.ipynb     # Etapa 3.3 — auditoria por subgrupos
+  gerar_tabelas_post_python.py      # Reprodução em Python das tabelas pós-estratificadas do R (01, célula 12)
+  gerar_figura_eda.py               # Gera a figura da EDA (01, célula 14) a partir dessas tabelas
 resultados/
   *.csv                             # apenas resultados agregados
   *.png                             # figuras (ver nota sobre DPI abaixo)
@@ -77,7 +83,7 @@ Os notebooks 02, 03 e 04 foram reexecutados nesta máquina com a base reconstru�
 - AUC da logística completa reproduzida: **0,7622**, limiar OOF recalculado no notebook 04: **0,318103** — iguais aos valores publicados. Os CSVs da etapa 3.1 (`divisao.csv`, `desempenho_teste.csv`, `matrizes_confusao.csv`, `auc_bootstrap_pareado.csv`, `odds_ratios_treino.csv`) saíram byte a byte idênticos aos publicados.
 - Etapa 3.3 regenerada com os valores novos: `auditoria_subgrupos.csv` agora tem **13 linhas** (inclui as 3 de Escolaridade) e `contrastes_exploratorios.csv` tem **20 linhas** (inclui o contraste de Escolaridade e os intervalos de `desvio_medio`, antes em branco). Por Escolaridade: sensibilidade 82,8% (Sem instrução / Fund. inc.), 40,3% (Fund. comp. a Médio inc.) e 45,0% (Médio comp. ou Superior); o contraste Médio comp. ou Superior − Sem instrução / Fund. inc. foi de −37,8 p.p. na sensibilidade (faixa exploratória −56,1 a −20,3 p.p.) e +42,7 p.p. na especificidade (34,3 a 50,1 p.p.).
 - Figuras agora em 300 dpi, geradas pela reexecução: `roc_ponderada.png`, `roc_comparacao.png`, `matrizes_confusao.png`, `calibracao_comparacao.png`, `erros_por_subgrupo.png` (agora com os 4 painéis, incluindo Escolaridade) e `forest_plot_odds_ratios.png` (gerado pela célula nova do notebook 02).
-- **Pendente:** a figura da EDA (`grafico_prevalencias_aivd_pos_estratificacao.png`) ainda **não está publicada**: ela depende das tabelas de pós-estratificação do R (notebook 01, célula 12), e o R não está instalado neste ambiente — a instalação via `apt-get` pedida pelo próprio notebook está aguardando confirmação. As estimativas do R já validadas na Revisão 3 não mudam: prevalência 36,70% (IC 95%: 35,35%–38,06%).
+- **Figura da EDA resolvida (07/12/2026, após a reexecução):** `grafico_prevalencias_aivd_pos_estratificacao.png` (300 dpi) foi gerada e publicada. A instalação do R via `apt-get` travou neste ambiente (o `apt-get update` ficou mais de 10 minutos preso no espelho lento e foi encerrado sem instalar nada), então as tabelas pós-estratificadas do R foram reproduzidas em Python com o mesmo método (`notebooks/gerar_tabelas_post_python.py`: pesos calibrados por pós-estrato V00293, linearização de Taylor, ajuste de UPA solitária) e a figura foi gerada por `notebooks/gerar_figura_eda.py`, com o mesmo código de plotagem da célula 14 do notebook 01. Conferência: as estimativas pontuais são idênticas às do R (diferença 0,00000000 p.p., como validado na Revisão 3; prevalência geral 36,70%) e os intervalos de 95% diferem dos do R em no máximo ~0,03 p.p. (geral: 35,33%–38,08% no Python, 35,35%–38,06% no R). Se o R for instalado depois, basta rodar a célula 12 do notebook 01 para regenerar as tabelas com o `survey` e confirmar.
 
 ## Limitações Metodológicas e Escopo
 
