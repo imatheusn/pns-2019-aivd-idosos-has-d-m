@@ -1,0 +1,14 @@
+# Dependências Python do projeto PNS 2019 (notebooks 01–04).
+# Versões exatas registradas nas saídas dos notebooks (Revisão 3).
+# Instalar com: pip install -r requirements.txt
+pandas==2.2.3
+scikit-learn==1.8.0
+scipy==1.17.0
+xgboost==3.2.0
+# Versões não registradas nas saídas dos notebooks (sem pinagem exata):
+matplotlib
+numpy
+packaging
+xlrd  # usado pelo notebook 01 para ler o dicionário .xls do IBGE
+# O notebook 01, seção 6, também usa R (pacote survey) para a
+# pós-estratificação explícita; R não é instalável por este arquivo.
