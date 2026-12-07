@@ -1,3 +1,5 @@
+> [English version / Versão em inglês](README_EN.md)
+
 # PNS 2019: dificuldade em AIVDs em idosos com hipertensão e/ou diabetes
 
 ## Pergunta
