@@ -1,9 +1,9 @@
-"""Reprodução em Python das tabelas pós-estratificadas do R (notebook 01, célula 12).
+"""Tabelas pós-estratificadas do R (notebook 01, célula 12) reproduzidas em Python.
 
 O notebook 01 gera as tabelas `tabela_post_<var>.csv` com o pacote `survey` do R
 (postStratify por V00293 com totais V00292, desenho id=~UPA_PNS, strata=~V0024).
-Quando o R não está disponível neste ambiente, este script reproduz as mesmas
-tabelas em Python, com os mesmos dados e o mesmo método:
+Sem R, este script reproduz as mesmas tabelas em Python, com os mesmos dados
+e o mesmo método:
 
 - pesos pós-estratificados (calibrados): w_cal = V0029 * (total V00292 do
   pós-estrato V00293 / soma de V0029 no pós-estrato), calibrados no desenho
@@ -16,10 +16,9 @@ tabelas em Python, com os mesmos dados e o mesmo método:
   totais por UPA), como em options(survey.lonely.psu = "adjust");
 - IC 95% com t (gl = nº de UPAs - nº de estratos), como confint() do survey.
 
-Verificação esperada (valores validados em R na Revisão 3): prevalência geral
-pós-estratificada 36,70% (IC 95%: 35,35%–38,06%); a versão Python sem
-pós-estratificação explícita dá 36,70% (IC 35,33%–38,08%). As estimativas
-pontuais Python x R diferem 0,00000000 p.p. (célula 12 do notebook 01).
+Conferência (valores validados em R na Revisão 3): prevalência geral
+36,70% (IC 95%: 35,35%–38,06% no R; 35,33%–38,08% no Python sem
+pós-estratificação explícita). As pontuais são iguais nos dois.
 
 Uso (a partir da pasta notebooks/, com o venv do projeto):
     ~/workspace/pns-2019/.venv/bin/python gerar_tabelas_post_python.py

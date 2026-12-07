@@ -1,11 +1,10 @@
-"""Gera a figura da EDA (notebook 01, célula 14) a partir das tabelas
+"""Figura da EDA (notebook 01, célula 14) a partir das tabelas
 pós-estratificadas.
 
 As tabelas `dados_pns/tabela_post_<var>.csv` são as do R (survey) quando
-disponíveis; na falta do R, são as geradas por `gerar_tabelas_post_python.py`,
-que reproduz o mesmo método (ver o docstring daquele script). As tabelas-base
-(Grupo, n, Bruta_pct) vêm de `dados_pns/df_clean_pns2019.csv`, como na
-célula 10 do notebook 01.
+disponíveis; sem R, são as geradas por `gerar_tabelas_post_python.py`.
+As tabelas-base (Grupo, n, Bruta_pct) vêm de `dados_pns/df_clean_pns2019.csv`,
+como na célula 10 do notebook 01.
 
 Uso (a partir da pasta notebooks/, com o venv do projeto):
     ~/workspace/pns-2019/.venv/bin/python gerar_figura_eda.py
